@@ -4,8 +4,9 @@ require 'spec_helper'
 require 'json'
 set :os, family: 'redhat', release: '9', arch: 'x86_64'
 
+# Cinc (Apache 2.0 build of Chef) client
 packages = %w[
-  redborder-chef-client
+  redborder-cinc-client cinc-workstation
 ]
 
 service = 'chef-client'
@@ -14,10 +15,6 @@ config_file = '/etc/chef/client.rb'
 describe "Checking packages for #{service}..." do
   packages.each do |package|
     describe package(package) do
-      before do
-        skip("#{package} is not installed, skipping...") unless package(package).installed?
-      end
-
       it 'is expected to be installed' do
         expect(package(package).installed?).to be true
       end
