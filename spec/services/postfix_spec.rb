@@ -31,8 +31,11 @@ describe command('postconf -h smtpd_relay_restrictions') do
   its(:stdout) { should include('reject_unauth_destination') }
 end
 
+# Domain names, or empty: a gateway has no relay domain until one is set in the
+# webui (malware settings, Mail Gateway), and then accepts no mail. The tests of
+# reject_unauth_destination and mynetworks check it is never an open relay
 describe command('postconf -h relay_domains') do
-  its(:stdout) { should_not match(/^\s*$/) }
+  its(:stdout) { should match(/\A\s*(?:[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:[\s,]+|\z))*\z/i) }
 end
 
 describe command('postconf -P smtp/inet/content_filter') do
