@@ -19,8 +19,10 @@ describe port(6379) do
   it { should_not be_listening.on('0.0.0.0') }
 end
 
+# noeviction (cookbook-rb-mailgateway): the quarantine records have no TTL, and
+# evicting one left its mail in the spool, out of the list and of the daily timeout
 describe command('redis-cli config get maxmemory-policy') do
-  its(:stdout) { should include('allkeys-lru') }
+  its(:stdout) { should include('noeviction') }
 end
 
 describe command('redis-cli config get maxmemory') do
